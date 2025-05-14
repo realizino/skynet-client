@@ -41,7 +41,7 @@
             <Font size="14.0" />
          </font>
       </JFXButton>
-      <JFXButton layoutX="602.0" layoutY="316.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="109.0" style="-fx-background-color: #F44336; -fx-cursor: hand;" text="Close" textFill="WHITE">
+      <JFXButton onAction="#OnClickOnCloseButton" layoutX="602.0" layoutY="316.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="109.0" style="-fx-background-color: #F44336; -fx-cursor: hand;" text="Close" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
