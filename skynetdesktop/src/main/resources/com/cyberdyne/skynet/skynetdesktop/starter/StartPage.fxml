@@ -32,21 +32,22 @@
                 <Font size="22.0" />
             </font>
         </Button>
-      <JFXTextField focusColor="#008de6" labelFloat="true" layoutX="409.0" layoutY="215.0" prefHeight="35.0" prefWidth="418.0" promptText="Enter Connection Token" unFocusColor="#013e61">
+      <JFXTextField fx:id="ConnectionValueTextInput" focusColor="#008de6" labelFloat="true" layoutX="409.0" layoutY="215.0" prefHeight="35.0" prefWidth="418.0" promptText="Enter Connection Token" unFocusColor="#013e61">
          <font>
             <Font size="16.0" />
-         </font></JFXTextField>
-      <JFXButton layoutX="486.0" layoutY="316.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="109.0" style="-fx-background-color: #008de6; -fx-cursor: hand;" text="Get Connect" textFill="WHITE">
+         </font>
+      </JFXTextField>
+      <JFXButton layoutX="486.0" layoutY="316.0" mnemonicParsing="false" onAction="#OnClickGetConnectButtonClickEvent" prefHeight="35.0" prefWidth="109.0" style="-fx-background-color: #008de6; -fx-cursor: hand;" text="Get Connect" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
       </JFXButton>
-      <JFXButton onAction="#OnClickOnCloseButton" layoutX="602.0" layoutY="316.0" mnemonicParsing="false" prefHeight="35.0" prefWidth="109.0" style="-fx-background-color: #F44336; -fx-cursor: hand;" text="Close" textFill="WHITE">
+      <JFXButton layoutX="602.0" layoutY="316.0" mnemonicParsing="false" onAction="#OnClickOnCloseButton" prefHeight="35.0" prefWidth="109.0" style="-fx-background-color: #F44336; -fx-cursor: hand;" text="Close" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
       </JFXButton>
-      <JFXCheckBox checkedColor="#008de6" layoutX="409.0" layoutY="275.0" mnemonicParsing="false" text="Don`t Remember this token" />
+      <JFXCheckBox fx:id="CheckDontRememberToken" checkedColor="#008de6" layoutX="409.0" layoutY="275.0" mnemonicParsing="false" text="Don`t Remember this token" />
       <Label layoutX="540.0" layoutY="60.0" text="Skynet">
          <font>
             <Font size="20.0" />
@@ -57,5 +58,6 @@
             <Font size="10.0" />
          </font>
       </Label>
+      <StackPane fx:id="DialogStackPanel" disable="true" prefHeight="547.0" prefWidth="919.0" />
     </children>
 </Pane>

@@ -7,14 +7,13 @@ import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
-
 import java.io.IOException;
-import javafx.scene.image.Image;
 
-
-public class Main extends Application {
+public class Main extends Application
+{
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage) throws IOException
+    {
         FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("starter/StartPage.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
 
@@ -35,7 +34,9 @@ public class Main extends Application {
         stage.show();
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+    {
         launch();
     }
+
 }

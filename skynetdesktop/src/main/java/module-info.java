@@ -1,6 +1,8 @@
 module com.cyberdyne.skynet.skynetdesktop {
     requires javafx.controls;
     requires javafx.fxml;
+    requires org.json;
+    requires com.jfoenix;
 
 
     opens com.cyberdyne.skynet.skynetdesktop to javafx.fxml;
