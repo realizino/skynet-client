@@ -49,12 +49,12 @@ public class StartPageController implements Initializable
         {
             if(CheckDontRememberToken.isSelected())
             {
-                Connectin_Models code = KeyCoder.KeyDecode(ConnectionValueTextInput.getText());
+                Config.ConnectionSettings = KeyCoder.KeyDecode(ConnectionValueTextInput.getText());
                 //new StorageToken().AddNewConnectionValue(ConnectionValueTextInput.getText());
             }
             else
             {
-                Connectin_Models code = KeyCoder.KeyDecode(ConnectionValueTextInput.getText());
+                Config.ConnectionSettings = KeyCoder.KeyDecode(ConnectionValueTextInput.getText());
                 new StorageToken().AddNewConnectionValue(ConnectionValueTextInput.getText());
             }
 

@@ -1,8 +1,10 @@
 package com.cyberdyne.skynet.skynetdesktop.Controllers;
 
+import com.cyberdyne.skynet.skynetdesktop.Config.Config;
 import com.cyberdyne.skynet.skynetdesktop.Models.Connectin_Models;
 import com.cyberdyne.skynet.skynetdesktop.Service.KeyCoder.KeyCoder;
 import com.cyberdyne.skynet.skynetdesktop.Service.StorageToken.StorageToken;
+import com.cyberdyne.skynet.skynetdesktop.Service.VPN.Functions.VPNForward;
 import com.jfoenix.controls.*;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -15,7 +17,6 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -29,19 +30,78 @@ public class MainPageController implements Initializable
     StackPane DialogStackPanel;
 
     @FXML
+    JFXButton ConnectButtonMainPage;
+
+    @FXML
+    JFXButton CloseButtonMainPage;
+
+    @FXML
     Label MainPageBottomLabel;
 
+    Thread VPNTask;
 
     @FXML
     private void OnClickOnConnectButton(ActionEvent event)
     {
+        if(ConnectButtonMainPage.getText().equals("Connect")) {
 
+
+            //Get Config
+            new com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config();
+
+            //Get Active VPN
+            new VPNForward("192.168.1.3",8086,"reza");
+
+
+//            // Set proxy host and port
+            System.setProperty("http.proxyHost", "127.0.0.1");
+            System.setProperty("http.proxyPort", com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config.PresentPort + "");
+
+            // For HTTPS proxy (if different)
+            System.setProperty("https.proxyHost", "127.0.0.1");
+            System.setProperty("https.proxyPort", com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config.PresentPort + "");
+
+
+            ConnectButtonMainPage.setDisable(true);
+            ConnectButtonMainPage.setText("Connected");
+            CloseButtonMainPage.setText("Disconnect");
+        }
+        else
+        {
+            VPNTask.stop();
+
+            ConnectButtonMainPage.setDisable(false);
+            ConnectButtonMainPage.setText("Connect");
+            CloseButtonMainPage.setText("Close");
+
+            System.clearProperty("http.proxyHost");
+            System.clearProperty("http.proxyPort");
+            System.clearProperty("https.proxyHost");
+            System.clearProperty("https.proxyPort");
+        }
     }
 
     @FXML
-    private void OnClickOnCloseButton(ActionEvent event) {
-        // Close the application
-        Platform.exit();
+    private void OnClickOnCloseButton(ActionEvent event)
+    {
+        if(CloseButtonMainPage.getText().equals("Close"))
+        {
+            // Close the application
+            Platform.exit();
+        }
+        else
+        {
+            VPNTask.stop();
+
+            ConnectButtonMainPage.setDisable(false);
+            ConnectButtonMainPage.setText("Connect");
+            CloseButtonMainPage.setText("Close");
+
+            System.clearProperty("http.proxyHost");
+            System.clearProperty("http.proxyPort");
+            System.clearProperty("https.proxyHost");
+            System.clearProperty("https.proxyPort");
+        }
     }
 
     @FXML

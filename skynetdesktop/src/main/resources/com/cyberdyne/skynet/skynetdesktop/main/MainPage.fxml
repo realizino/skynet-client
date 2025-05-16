@@ -44,7 +44,7 @@
             <Font size="10.0" />
          </font>
       </Label>
-      <JFXButton layoutX="420.0" layoutY="214.0" mnemonicParsing="false" onAction="#OnClickOnConnectButton" prefHeight="120.0" prefWidth="120.0" ripplerFill="#002e4a" style="-fx-background-color: #008de6; -fx-border-radius: 100; -fx-background-radius: 100; -fx-cursor: hand;" text="Connect" textFill="WHITE">
+      <JFXButton fx:id="ConnectButtonMainPage" layoutX="420.0" layoutY="214.0" mnemonicParsing="false" onAction="#OnClickOnConnectButton" prefHeight="120.0" prefWidth="120.0" ripplerFill="#002e4a" style="-fx-background-color: #008de6; -fx-border-radius: 100; -fx-background-radius: 100; -fx-cursor: hand;" text="Connect" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
@@ -56,7 +56,7 @@
             </DropShadow>
          </effect>
       </JFXButton>
-      <JFXButton layoutX="585.0" layoutY="214.0" mnemonicParsing="false" onAction="#OnClickOnCloseButton" prefHeight="120.0" prefWidth="120.0" ripplerFill="WHITE" style="-fx-background-color: #F44336; -fx-border-radius: 100; -fx-background-radius: 100; -fx-cursor: hand;" text="Close" textFill="WHITE">
+      <JFXButton fx:id="CloseButtonMainPage" layoutX="585.0" layoutY="214.0" mnemonicParsing="false" onAction="#OnClickOnCloseButton" prefHeight="120.0" prefWidth="120.0" ripplerFill="WHITE" style="-fx-background-color: #F44336; -fx-border-radius: 100; -fx-background-radius: 100; -fx-cursor: hand;" text="Close" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
