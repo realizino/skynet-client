@@ -49,9 +49,16 @@ public class MainPageController implements Initializable
             //Get Config
             new com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config();
 
-            //Get Active VPN
-            new VPNForward("192.168.1.3",8086,"reza");
-
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    //Get Active VPN
+                    new VPNForward(Config.ConnectionSettings.getIp(),
+                            com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config.PresentPort,
+                            Config.ConnectionSettings.getKey()
+                    );
+                }
+            }).start();
 
 //            // Set proxy host and port
             System.setProperty("http.proxyHost", "127.0.0.1");

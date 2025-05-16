@@ -4,9 +4,7 @@ import com.cyberdyne.skynet.skynetdesktop.Service.VPN.Functions.*;
 import com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.*;
 import com.cyberdyne.skynet.skynetdesktop.Service.VPN.Encription.*;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.concurrent.ExecutorService;
@@ -155,6 +153,23 @@ public class VPNForward
 
     // Encrypt client data and forward to server
     private Thread encryptAndForward(Socket client, Socket server) {
+
+        //Get Protocol hand shake start
+        try
+        {
+            DataInputStream DIS = new DataInputStream(server.getInputStream());
+            DataOutputStream DOS = new DataOutputStream(server.getOutputStream());
+
+            DOS.writeUTF(com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getFn());
+            DOS.flush();
+            //System.err.println("Sended To "+client.getInetAddress().getHostName().toString());
+        }
+        catch (Exception e)
+        {
+
+        }
+        //Get Protocol hand shake end
+
         Thread thread = new Thread(() -> {
             try {
                 InputStream clientInput = client.getInputStream();
