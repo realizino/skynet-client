@@ -9,6 +9,7 @@ public class Config
     //Global variables
     public static int VPNPort;
     public static int PresentPort;
+    public static int ThreadPort;
 
 
     //Get constractor
@@ -25,6 +26,7 @@ public class Config
             //Proxy internal port repository address
             VPNPort=Integer.parseInt(properties.getProperty("VPNPort").toString());
             PresentPort=Integer.parseInt(properties.getProperty("PresentPort").toString());
+            ThreadPort=Integer.parseInt(properties.getProperty("ThreadPort").toString());
 
         }
         catch (Exception e)

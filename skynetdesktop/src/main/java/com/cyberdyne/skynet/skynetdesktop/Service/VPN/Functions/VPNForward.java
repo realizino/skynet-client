@@ -14,6 +14,7 @@ public class VPNForward
 {
     private final ExecutorService threadPool;
     private final String encryptionKey;
+    private ServerSocket Server;
 
     // Constructor with encryption key parameter
     public VPNForward(String VPNHostAddress, int Port, String encryptKey)
@@ -21,12 +22,23 @@ public class VPNForward
         // Store encryption key
         this.encryptionKey = encryptKey;
 
+        System.out.println("Key is : "+encryptionKey);
+
         // Create a thread pool instead of creating unlimited threads
         threadPool = Executors.newCachedThreadPool();
 
         try
         {
-            ServerSocket Server = new ServerSocket(Port);
+
+            //Get start handshake start
+            GetStartHandShake(
+                    com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getIp(),
+                    com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getThread_port()
+            );
+            //Get start handshake end
+
+
+            Server = new ServerSocket(Port);
             System.out.println("VPN client started on port " + Port);
 
             while (true)
@@ -89,6 +101,7 @@ public class VPNForward
             }
 
             // Connect to the VPN server
+            System.out.println("Conn : "+VPNHostAddress +"\t"+Config.VPNPort );
             serverSocket = new Socket(VPNHostAddress, Config.VPNPort);
             System.out.println("Connected to VPN at " + VPNHostAddress + ":" + Config.VPNPort);
 
@@ -151,24 +164,40 @@ public class VPNForward
         }
     }
 
+    private void GetStartHandShake(String VPNServerAddress,int Port) throws Exception
+    {
+        Socket FirstConnection = new Socket(VPNServerAddress,Port);
+        DataInputStream DIS=new DataInputStream(FirstConnection.getInputStream());
+        DataOutputStream DOS=new DataOutputStream(FirstConnection.getOutputStream());
+
+        DOS.writeUTF(com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getConnection_hash());
+
+        DIS.close();
+        DOS.close();
+        FirstConnection.close();
+    }
+
     // Encrypt client data and forward to server
     private Thread encryptAndForward(Socket client, Socket server) {
 
-        //Get Protocol hand shake start
-        try
-        {
-            DataInputStream DIS = new DataInputStream(server.getInputStream());
-            DataOutputStream DOS = new DataOutputStream(server.getOutputStream());
-
-            DOS.writeUTF(com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getFn());
-            DOS.flush();
-            //System.err.println("Sended To "+client.getInetAddress().getHostName().toString());
-        }
-        catch (Exception e)
-        {
-
-        }
-        //Get Protocol hand shake end
+        //Get Protocol hand shake in every request start
+//        try
+//        {
+//            DataInputStream DIS = new DataInputStream(server.getInputStream());
+//            DataOutputStream DOS = new DataOutputStream(server.getOutputStream());
+//
+//            DOS.writeUTF(
+//                    com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getConnection_hash()
+//            );
+//
+//            DOS.flush();
+//            System.err.println("Key is : "+com.cyberdyne.skynet.skynetdesktop.Config.Config.ConnectionSettings.getKey());
+//        }
+//        catch (Exception e)
+//        {
+//
+//        }
+        //Get Protocol hand shake in every request end
 
         Thread thread = new Thread(() -> {
             try {
@@ -242,4 +271,11 @@ public class VPNForward
         thread.start();
         return thread;
     }
+
+
+    public void CloseConnections() throws Exception
+    {
+        Server.close();
+    }
+
 }

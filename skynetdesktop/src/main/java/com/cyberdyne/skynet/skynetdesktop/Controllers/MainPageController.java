@@ -40,6 +40,8 @@ public class MainPageController implements Initializable
 
     Thread VPNTask;
 
+    VPNForward VPN;
+
     @FXML
     private void OnClickOnConnectButton(ActionEvent event)
     {
@@ -49,16 +51,18 @@ public class MainPageController implements Initializable
             //Get Config
             new com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config();
 
-            new Thread(new Runnable() {
+            VPNTask = new Thread(new Runnable() {
                 @Override
                 public void run() {
                     //Get Active VPN
-                    new VPNForward(Config.ConnectionSettings.getIp(),
+                    VPN = new VPNForward(
+                            Config.ConnectionSettings.getIp(),
                             com.cyberdyne.skynet.skynetdesktop.Service.VPN.Config.Config.PresentPort,
                             Config.ConnectionSettings.getKey()
                     );
                 }
-            }).start();
+            });
+            VPNTask.start();
 
 //            // Set proxy host and port
             System.setProperty("http.proxyHost", "127.0.0.1");
@@ -98,6 +102,15 @@ public class MainPageController implements Initializable
         }
         else
         {
+            try
+            {
+                VPN.CloseConnections();
+            }
+            catch (Exception e)
+            {
+
+            }
+
             VPNTask.stop();
 
             ConnectButtonMainPage.setDisable(false);

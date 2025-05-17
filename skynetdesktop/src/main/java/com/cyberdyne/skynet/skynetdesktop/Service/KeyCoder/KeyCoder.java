@@ -22,6 +22,8 @@ public class KeyCoder
         Result.setIp(ConvertedConnectionValueToJson.get("ip").toString());
         Result.setFn(ConvertedConnectionValueToJson.get("fn").toString());
         Result.setPort(Integer.parseInt(ConvertedConnectionValueToJson.get("port").toString()));
+        Result.setThread_port(Integer.parseInt(ConvertedConnectionValueToJson.get("tport").toString()));
+        Result.setConnection_hash(ConvertedConnectionValueToJson.get("hash").toString());
 
         return Result;
     }
